@@ -1,0 +1,57 @@
+[shorturls]
+gh = "github:{path}"
+
+[all_follow]
+nixpkgs = "nixpkgs"
+
+[inputs.nixpkgs]
+url = "gh:nixos/nixpkgs/nixos-unstable"
+
+[inputs.nixpkgsStable]
+url = "gh:nixos/nixpkgs/nixos-26.05"
+
+[inputs.home-manager]
+url = "gh:nix-community/home-manager"
+
+[inputs.flake-parts]
+url = "gh:hercules-ci/flake-parts"
+
+[inputs.import-tree]
+url = "gh:vic/import-tree"
+
+[inputs.wrapper-modules]
+url = "gh:BirdeeHub/nix-wrapper-modules"
+
+[inputs.disko]
+url = "gh:nix-community/disko"
+
+[inputs.preservation]
+url = "gh:nix-community/preservation"
+
+[inputs.nix-flatpak]
+url = "gh:gmodena/nix-flatpak/?ref=latest"   # was ?ref=latest
+
+[inputs.minegrub-theme]
+url = "gh:lxtharia/minegrub-world-sel-theme"
+
+[inputs.plasma-manager]
+url = "gh:nix-community/plasma-manager"
+follows = { home-manager = "home-manager" }
+
+[inputs.nvf]
+url = "gh:notashelf/nvf"
+
+[inputs.nixCats]
+url = "gh:birdeehub/nixcats-nvim"
+
+[inputs.nixowos]
+url = "gh:yunfachi/nixowos"
+
+[inputs.dw-proton]
+url = "gh:imaviso/dwproton-flake"
+
+[inputs.nur]
+url = "gh:nix-community/nur"
+
+[inputs.aagl]
+url = "gh:ezkea/aagl-gtk-on-nix"

@@ -2,3 +2,4 @@
 
 !/flake.*
 !/modules/
+!/.tack/
