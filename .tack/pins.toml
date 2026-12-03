@@ -31,8 +31,8 @@ url = "gh:nix-community/preservation"
 [inputs.nix-flatpak]
 url = "gh:gmodena/nix-flatpak/?ref=latest"   # was ?ref=latest
 
-[inputs.minegrub-theme]
-url = "gh:lxtharia/minegrub-world-sel-theme"
+# [inputs.minegrub-theme]
+# url = "gh:lxtharia/minegrub-world-sel-theme"
 
 [inputs.plasma-manager]
 url = "gh:nix-community/plasma-manager"
@@ -47,11 +47,14 @@ url = "gh:birdeehub/nixcats-nvim"
 [inputs.nixowos]
 url = "gh:yunfachi/nixowos"
 
-[inputs.dw-proton]
-url = "gh:imaviso/dwproton-flake"
+# [inputs.dw-proton]
+# url = "gh:imaviso/dwproton-flake"
 
 [inputs.nur]
 url = "gh:nix-community/nur"
 
 [inputs.aagl]
 url = "gh:ezkea/aagl-gtk-on-nix"
+
+[inputs.tack]
+url = "gh:manic-systems/tack"

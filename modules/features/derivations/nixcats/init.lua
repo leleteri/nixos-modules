@@ -3,6 +3,6 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
 require("config.options")
-require("config.keymaps")
 require("plugins") -- lua/plugins/init.lua
+require("config.keymaps")
 require("config.lsp")

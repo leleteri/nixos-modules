@@ -7,8 +7,8 @@ o.tabstop = 2
 o.termguicolors = true
 o.splitright = true
 
-o.spell = true
-o.spelllang = "en"
+-- o.spell = true
+-- o.spelllang = "en"
 
 o.number = true
 o.relativenumber = true

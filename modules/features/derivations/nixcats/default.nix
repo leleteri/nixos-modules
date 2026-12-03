@@ -64,8 +64,8 @@
           highlight-undo-nvim
           # nvim-navic
           otter-nvim
-					nvim-notify
-					markview-nvim
+          nvim-notify
+          markview-nvim
         ];
 
         lsp = with pkgs.vimPlugins; [
@@ -105,47 +105,45 @@
     themeNames = ["tokyonight" "gruvbox" "everforest" "mellow"];
     capitalize = n: lib.toUpper (builtins.substring 0 1 n) + builtins.substring 1 (-1) n;
 
-    mkTheme = name: {pkgs, ...}:
+    # Package definitions (all built under the single key "nvim")
+    defaultDef = {pkgs, ...}: base;
+
+    devDef = {pkgs, ...}:
+      base
+      // {
+        settings = {
+          wrapRc = false;
+          aliases = [];
+        };
+      };
+
+    themeDef = name: {pkgs, ...}:
       base
       // {
         categories = base.categories // {"theme-${name}" = true;};
         extra = {colorscheme = name;};
       };
 
-    packageDefinitions =
-      {
-        nvim = {pkgs, ...}: base;
-
-        nvim-dev = {pkgs, ...}:
-          base
-          // {
-            settings = {
-              wrapRc = false;
-              aliases = [];
-            };
-          };
-      }
-      // lib.genAttrs (map (n: "nvim-${n}") themeNames) (
-        full: mkTheme (lib.removePrefix "nvim-" full)
-      );
-
-    builder =
-      utils.baseBuilder luaPath {
-        inherit system;
-        nixpkgs = inputs.nixpkgs;
-        dependencyOverlays = [];
-        extra_pkg_config = {allowUnfree = true;};
-      }
-      categoryDefinitions
-      packageDefinitions;
+    # Every package is built from a one-entry set keyed "nvim",
+    # so the binary is always bin/nvim.
+    mkNvim = def:
+      (utils.baseBuilder luaPath {
+          inherit system;
+          nixpkgs = inputs.nixpkgs;
+          dependencyOverlays = [];
+          extra_pkg_config = {allowUnfree = true;};
+        }
+        categoryDefinitions
+        {nvim = def;})
+      "nvim";
   in {
     packages =
       {
-        nixcatsDefault = builder "nvim";
-        nixcatsDev = builder "nvim-dev";
+        nixcatsDefault = mkNvim defaultDef;
+        nixcatsDev = mkNvim devDef;
       }
       // lib.genAttrs (map (n: "nixcats${capitalize n}") themeNames) (
-        full: builder "nvim-${lib.toLower (lib.removePrefix "nixcats" full)}"
+        full: mkNvim (themeDef (lib.toLower (lib.removePrefix "nixcats" full)))
       );
   };
 }

@@ -22,6 +22,7 @@
       hide_window_decorations = "yes";
       confirm_os_window_close = 0;
       # clipboard_control = "write-clipboard write-primary read-clipboard read-primary";
+      scrollback_pager = ''nvim -c "set nolist showtabline=0 foldcolumn=0" -c "autocmd TermOpen * lua vim.wo.number = true; vim.defer_fn(function() vim.cmd('normal! G'); vim.fn.search('[^[:space:]]', 'bW') end, 50)" -c "map q :qa!<CR>" -c "set clipboard+=unnamedplus" -c "silent write! /tmp/kitty_scrollback_buffer | te cat /tmp/kitty_scrollback_buffer -"'';
     };
   };
 
